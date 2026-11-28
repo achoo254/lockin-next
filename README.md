@@ -1,5 +1,7 @@
 # Lockin
 
+> **Đã dừng vận hành từ 29/11/2026.** `lockin.hoandat.com` trả `410 Gone`; máy chủ đã gỡ, các workflow CI/deploy đã bỏ. Repo giữ công khai để tham khảo; ai muốn có thể fork và phát triển tiếp theo giấy phép của repo.
+
 Thư mục repo: `lockin-next` (tên hiển thị lấy từ [`brand.config.json`](brand.config.json), không có hậu tố `-next`).
 Chạy tại `https://lockin.hoandat.com`, thuộc tầng giải trí của hệ sinh thái hoandat.com.
 
