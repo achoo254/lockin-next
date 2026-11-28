@@ -27,11 +27,12 @@ export const BUILT_INDEX_HTML = new URL('../../../web/dist/index.html', import.m
 export const PAGE_CSP =
   "default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://lh3.googleusercontent.com https://avatars.githubusercontent.com; font-src 'self'; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self'; manifest-src 'self'; frame-ancestors 'none'";
 
-type PreviewLocale = 'vi' | 'en';
+type PreviewLocale = 'vi' | 'en' | 'zh-CN';
 
 const PREVIEW_TEXT: Record<PreviewLocale, { title: (plan: string) => string; description: string }> = {
   vi: { title: (plan) => `${plan} · vote trên ${brandConfig.appName}`, description: `Vote giờ và chỗ trên ${brandConfig.appName} · không cần tài khoản` },
   en: { title: (plan) => `${plan} · vote on ${brandConfig.appName}`, description: `Vote on the time and place on ${brandConfig.appName} · no account needed` },
+  'zh-CN': { title: (plan) => `${plan} · 在 ${brandConfig.appName} 投票`, description: `在 ${brandConfig.appName} 投票选时间和地点 · 无需账号` },
 };
 
 const HTML_ESCAPES: Record<string, string> = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
@@ -101,7 +102,8 @@ export function defaultTemplateLoader(config: ServerConfig): TemplateLoader {
 }
 
 function previewLocale(req: Request): PreviewLocale {
-  return req.query.lang === 'en' ? 'en' : 'vi';
+  const lang = req.query.lang;
+  return lang === 'en' || lang === 'zh-CN' ? lang : 'vi';
 }
 
 export interface OgPageOptions {

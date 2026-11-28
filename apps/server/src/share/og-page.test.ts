@@ -79,6 +79,13 @@ describe('the plan link page', () => {
     expect(metaContent(html, 'property', 'og:description')).toEqual(['Vote on the time and place on Lockin · no account needed']);
   });
 
+  it('describes the plan in Simplified Chinese for a Chinese link', async () => {
+    const created = await planWithGuest('周末咖啡');
+    const html = await (await fetch(`${server.origin}/k/${created.share.token}?lang=zh-CN`)).text();
+    expect(metaContent(html, 'property', 'og:title')).toEqual(['周末咖啡 · 在 Lockin 投票']);
+    expect(metaContent(html, 'property', 'og:description')).toEqual(['在 Lockin 投票选时间和地点 · 无需账号']);
+  });
+
   it('answers a wrong, malformed or rotated link with the same generic page, telling nothing', async () => {
     const created = await planWithGuest('Ăn tối');
     const creator = new Browser(server);

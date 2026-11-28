@@ -6,8 +6,8 @@ import { BRAND_MARK_SRC, ECOSYSTEM_URL, IDP_ACCOUNT_URL, brand } from '../brand'
 import { LOCALES, type Locale, useI18n } from '../i18n/i18n';
 
 /** Each language in its own words (never translated), and the short code the header pill shows. */
-const LOCALE_NAMES: Record<Locale, string> = { vi: 'Tiếng Việt', en: 'English' };
-const LOCALE_CODES: Record<Locale, string> = { vi: 'VI', en: 'EN' };
+const LOCALE_NAMES: Record<Locale, string> = { vi: 'Tiếng Việt', en: 'English', 'zh-CN': '中文' };
+const LOCALE_CODES: Record<Locale, string> = { vi: 'VI', en: 'EN', 'zh-CN': '中' };
 
 /**
  * The header's language pill. A pick is stored in the cookie every hoandat.com app reads (`hd_lang`), so the

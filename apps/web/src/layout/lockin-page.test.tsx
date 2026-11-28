@@ -94,6 +94,24 @@ describe('page frame', () => {
     expect(document.documentElement.lang).toBe('en');
   });
 
+  it('offers Simplified Chinese, shows the page in it and keeps it in the shared cookie', () => {
+    show('/privacy', SIGNED_OUT);
+    expect([...document.querySelectorAll('[data-id=lang-switch] button')].map((button) => button.getAttribute('lang'))).toEqual(['vi', 'en', 'zh-CN']);
+    fireEvent.click(screen.getByRole('button', { name: '中文' }));
+    expect(document.querySelector('[data-id=foot-home]')?.textContent).toBe('hoandat.com 旗下应用');
+    expect(document.querySelector('[data-id=public-sign-in]')?.textContent).toBe('登录');
+    expect(document.querySelector('[data-id=public-sign-in]')?.getAttribute('href')).toBe('/auth/login?return=%2Fprivacy&lang=zh-CN');
+    expect(document.querySelector('[data-id=lang-zh-CN]')?.getAttribute('aria-pressed')).toBe('true');
+    expect(document.cookie).toContain('hd_lang=zh-CN');
+    expect(document.documentElement.lang).toBe('zh-CN');
+  });
+
+  it('opens in Simplified Chinese when another hoandat.com app picked it', () => {
+    document.cookie = 'hd_lang=zh-CN; Path=/';
+    show('/', SIGNED_OUT);
+    expect(document.querySelector('[data-id=foot-home]')?.textContent).toBe('hoandat.com 旗下应用');
+  });
+
   it('opens in the language picked in another hoandat.com app', () => {
     document.cookie = 'hd_lang=en; Path=/';
     show('/', SIGNED_OUT);

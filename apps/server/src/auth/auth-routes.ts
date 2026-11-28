@@ -10,7 +10,7 @@ import { rateLimit } from 'express-rate-limit';
 import { z } from 'zod';
 import type { AuthConfig, ServerConfig } from '../config';
 import type { Db } from '../db/client';
-import { codeChallenge, newLoginState, openState, profileFromUserinfo, safeReturnPath, sealState, subFromIdToken } from './oidc-login';
+import { codeChallenge, loginLang, newLoginState, openState, profileFromUserinfo, safeReturnPath, sealState, subFromIdToken } from './oidc-login';
 import { clearSessionCookie, readCookie, readSessionToken, setSessionCookie } from './session-cookie';
 import { safeErrorText } from '../log-error';
 import { findOwnedPlanIds } from '../plans/plan-store';
@@ -118,7 +118,7 @@ export function authRoutes({ config, db, now }: AuthRoutesOptions): Router {
       res.redirect(withLoginResult(returnTo, 'unavailable'));
       return;
     }
-    const lang = req.query.lang === 'en' ? 'en' : 'vi';
+    const lang = loginLang(req.query.lang);
     // `signup=1`: the person pressed a sign-up button, so the IdP opens on making an account (its screen links to
     // sign-in for people who already have one). Plain sign-in links never send it.
     const signUp = req.query.signup === '1';

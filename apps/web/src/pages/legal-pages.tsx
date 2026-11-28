@@ -1,4 +1,4 @@
-/** /privacy, /terms and /credits in Vietnamese and English. `{app}` is the brand name. */
+/** /privacy, /terms and /credits in Vietnamese, English and Simplified Chinese. `{app}` is the brand name. */
 import type { ReactNode } from 'react';
 import { APP_HOST, IDP_ACCOUNT_DELETE_URL } from '../brand';
 import { type Locale, format, useI18n } from '../i18n/i18n';
@@ -133,6 +133,60 @@ const DOCS: Record<LegalPageKind, Record<Locale, LegalDoc>> = {
         },
       ],
     },
+    'zh-CN': {
+      title: '隐私',
+      intro: `{app}（${APP_HOST}）是一个帮朋友们敲定聚会安排的小应用，由一位独立开发者运营。本页说明应用会保存什么、不保存什么。`,
+      sections: [
+        {
+          heading: '发起约局的人',
+          items: [
+            `发起约局无需账号：只需填写你在约局中的名字。未登录时发起，你的浏览器会得到一个该约局专属的 Cookie（__Host-lockin_c_…），其中含有一个用于识别发起人的随机码；服务器只保存该码的哈希值，Cookie 在约局被删除时（投票截止后 ${DELETE_AFTER_DAYS} 天）过期。同一个码也在约局的专属管理链接中；任何打开管理链接的浏览器都能管理该约局，所以不要把它发到群里。服务器还会保存该码的一份加密副本（AES-256-GCM），以便发起人再次查看管理链接。发起人可随时更换管理链接：旧链接和其他设备上的发起人 Cookie 会立即失效。`,
+            '登录后发起的约局以账号作为钥匙：没有发起人码、发起人 Cookie 或管理链接。',
+            '你可以随时把未登录时发起的约局保存到 hoandat.com 账号：此后只有该账号能管理它，在任何设备上都可以。保存时，发起人码会换成新码：旧管理链接失效，保存所用浏览器中该约局的发起人 Cookie 被删除，其他设备上的发起人 Cookie 不再有任何权限（并在那台设备退出登录时被删除）。账号仍可查看新的管理链接，但它只会打开约局的管理页面，并要求用正确的账号登录。已保存到账号的约局不会被其他账号夺走。',
+            '如果你曾在某个浏览器上以访客身份参加了自己的约局，之后又在该浏览器打开管理链接或登录拥有该约局的账号，你的访客部分（投票、去不去）会并入发起人部分，该约局的访客 Cookie 会被删除，这样你在约局中只算一个人。',
+            '发起约局的人（如愿意）可通过 hoandat.com 账号（auth.hoandat.com）以 "openid profile email" 权限登录：应用会收到账号标识、显示名称（没有则为用户名）、电子邮箱和头像地址。',
+            '名称、邮箱和头像地址随账号保存，并在每次登录时更新，仅用于在账号菜单中显示。应用不会给你发邮件，不会把它们用于其他用途，也不会与任何人分享。',
+            '头像由浏览器直接从存放处（Google 或 GitHub）加载，应用不保存副本。使用 Apple 登录则没有头像。',
+            '一个会话 Cookie（__Host-lockin_session）让你保持登录最长 30 天；服务器只保存它的哈希值。退出登录即在服务器上注销会话。',
+          ],
+        },
+        {
+          heading: '约局与投票',
+          items: [
+            '对每个约局，服务器保存发起人填写的内容：约局名称、活动类型、区域、人均预算、群组人数和发起人想提醒投票的朋友名单（如有）、投票截止时间、时间和地点选项，以及已敲定的时间和地点。已保存的朋友名单存放在发起人的浏览器存储中，只在用于某个约局时才上传到服务器。',
+            `朋友参加无需账号：服务器保存他们自己填写的显示名称、他们投票的选项以及是否参加。参加某个约局时，浏览器会得到一个含有该约局专属随机码的 Cookie（__Host-lockin_g_…），以便再次打开时认出同一浏览器；服务器只保存该码的哈希值，Cookie 在约局变为只读时（投票截止后 ${READ_ONLY_AFTER_DAYS} 天）过期。只是查看约局不会设置任何 Cookie。每个浏览器最多保存 ${PLAN_COOKIE_ROOM} 个访客 Cookie 和 ${PLAN_COOKIE_ROOM} 个发起人 Cookie：需要为新 Cookie 腾出位置时，应用先删除已删除或已只读约局的 Cookie，再删除最旧的。为统计打开链接的人数而不重复计算，服务器仅在内存中保存 IP 地址和浏览器的哈希值，从不写入记录，并在次日清除。`,
+            '任何拥有约局链接的人都能看到约局名称、选项、参加者的显示名称、他们的投票以及发起人填写的名单。链接只含有随机码；服务器通过该码的哈希值查找约局，并另存一份加密副本（AES-256-GCM），以便发起人再次查看和重发链接。链接被传到群外时，发起人可以更换链接。链接预览只显示约局名称，不显示参加者的名字。',
+            '应用会记录约局的变动（发起、投票、敲定、取消、保存到账号、更换链接），用于统计发起和敲定的约局数量，以及有多少约局是在未登录时发起的；记录中不含投票者或发起人的名字。',
+          ],
+        },
+        {
+          heading: '保存多久',
+          paragraphs: [
+            `投票截止 ${READ_ONLY_AFTER_DAYS} 天后，约局变为只读，不能再投票或修改。投票截止 ${DELETE_AFTER_DAYS} 天后，约局连同参加者的名字、投票和约局记录被彻底删除。`,
+          ],
+        },
+        {
+          heading: '访问统计',
+          paragraphs: [
+            '本站可能使用 Cloudflare Web Analytics 统计页面浏览量。它不设置 Cookie，也不会在其他网站跟踪你。约局链接的路径可能出现在汇总的浏览量数据中，只有网站运营者能看到。应用不投放广告，也不出售数据。',
+          ],
+        },
+        {
+          heading: '删除账号',
+          items: [
+            {
+              text: 'hoandat.com 账号页面',
+              href: IDP_ACCOUNT_DELETE_URL,
+              note: '是唯一可以删除账号的地方。你在那里删除后，应用会立即删除该账号、登录会话以及已保存到该账号且无他人参加的约局。已有人参加的约局会转交给最早参加的人，以便群组继续使用；你在其中的名字、投票和去不去的回答会被删除，旧管理链接失效。',
+            },
+          ],
+        },
+        {
+          heading: '联系',
+          paragraphs: ['如有疑问，或想删除你以访客身份（未关联账号）参加的约局中你的名字和投票：请给 Hoandat Apps 的 Facebook 主页发消息。'],
+        },
+      ],
+    },
   },
   terms: {
     vi: {
@@ -177,6 +231,27 @@ const DOCS: Record<LegalPageKind, Record<Locale, LegalDoc>> = {
         { heading: 'Contact', paragraphs: ['Message the Hoandat Apps Facebook Page.'] },
       ],
     },
+    'zh-CN': {
+      title: '服务条款',
+      intro: `{app}（${APP_HOST}）是一个免费、无广告的应用。使用本应用即表示你同意以下条款。`,
+      sections: [
+        {
+          heading: '约局与链接',
+          items: [
+            '任何拥有约局链接的人都能查看并投票，所以只把链接发给你的群组，也不要在约局中填写敏感信息（电话号码、家庭住址、银行账号）。',
+            '发起人对约局内容负责；参加者对自己填写的名字负责。不得利用本应用骚扰、诈骗或发布违法内容。',
+            '应用只帮助群组选择时间和地点；应用不负责订位、不收取费用，也不对聚会本身负责。',
+          ],
+        },
+        {
+          heading: '责任',
+          paragraphs: [
+            '本应用按"现状"提供。开发者可随时更改、暂停或停止本应用，并可删除违反条款的约局。条款可能会更新；最新版本始终在本页。',
+          ],
+        },
+        { heading: '联系', paragraphs: ['请给 Hoandat Apps 的 Facebook 主页发消息。'] },
+      ],
+    },
   },
   credits: {
     vi: {
@@ -215,6 +290,25 @@ const DOCS: Record<LegalPageKind, Record<Locale, LegalDoc>> = {
         { heading: 'App icon', paragraphs: [APP_ICON_LICENCE] },
         { heading: 'Story image stickers', paragraphs: [STICKER_LICENCE] },
         { heading: 'Source code', paragraphs: ["The app's source code is under the MIT licence."] },
+      ],
+    },
+    'zh-CN': {
+      title: '致谢',
+      intro: '{app} 建立在以下开源项目之上。',
+      sections: [
+        {
+          heading: '界面与服务器',
+          items: [
+            { text: 'React', href: 'https://react.dev', note: 'MIT 许可证。' },
+            { text: 'Bricolage Grotesque', href: 'https://github.com/ateliertriay/bricolage', note: 'SIL Open Font License 1.1。' },
+            { text: 'Be Vietnam Pro', href: 'https://github.com/bettergui/BeVietnamPro', note: 'SIL Open Font License 1.1。' },
+            { text: 'Express', href: 'https://expressjs.com', note: 'MIT 许可证。' },
+            { text: 'Drizzle ORM', href: 'https://orm.drizzle.team', note: 'Apache-2.0 许可证。' },
+          ],
+        },
+        { heading: '应用图标', paragraphs: [APP_ICON_LICENCE] },
+        { heading: '故事图片贴纸', paragraphs: [STICKER_LICENCE] },
+        { heading: '源代码', paragraphs: ['本应用的源代码采用 MIT 许可证。'] },
       ],
     },
   },

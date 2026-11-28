@@ -21,6 +21,15 @@ const LoginStateSchema = z.object({
 
 export type LoginState = z.infer<typeof LoginStateSchema>;
 
+/** The languages of the shared shell, passed to the IdP as `ui_locales`. */
+export const LOGIN_LANGS = ['vi', 'en', 'zh-CN'] as const;
+export type LoginLang = (typeof LOGIN_LANGS)[number];
+
+/** The `?lang=` of a sign-in link when it is one of the shell's languages, else Vietnamese. */
+export function loginLang(value: unknown): LoginLang {
+  return LOGIN_LANGS.find((lang) => lang === value) ?? 'vi';
+}
+
 const LOGIN_TTL_SECONDS = 600;
 const b64url = (buf: Buffer): string => buf.toString('base64url');
 

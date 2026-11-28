@@ -19,6 +19,7 @@ describe('Vietnam time', () => {
   it('shows times like the mockup', () => {
     expect(formatVnDateTime('2026-11-07T02:00:00Z', 'vi')).toBe('Thứ Bảy 07/11, 9:00');
     expect(formatVnDateTime('2026-11-08T08:00:00Z', 'en')).toBe('Sun 8 Nov, 15:00');
+    expect(formatVnDateTime('2026-11-07T02:00:00Z', 'zh-CN')).toBe('11月7日 周六 9:00');
   });
 
   it('finds today and the coming weekend days', () => {
@@ -39,5 +40,6 @@ describe('Vietnam time', () => {
     expect(formatLeft(now, now, t)).toBeNull();
     expect(formatDong(60000, 'vi')).toBe('60.000đ');
     expect(formatDong(60000, 'en')).toBe('60,000₫');
+    expect(formatDong(60000, 'zh-CN')).toBe('60,000₫');
   });
 });

@@ -1,12 +1,12 @@
 import { readPreferences, subscribePreferences } from '@achoo254/app-shell/preferences';
 import { type ReactNode, createContext, useContext, useEffect, useMemo, useState } from 'react';
 import { brand } from '../brand';
-import { type MessageKey, type Messages, en, vi } from './messages';
+import { type MessageKey, type Messages, en, vi, zhCN } from './messages';
 
-export const LOCALES = ['vi', 'en'] as const;
+export const LOCALES = ['vi', 'en', 'zh-CN'] as const;
 export type Locale = (typeof LOCALES)[number];
 
-const DICTIONARIES: Record<Locale, Messages> = { vi, en };
+const DICTIONARIES: Record<Locale, Messages> = { vi, en, 'zh-CN': zhCN };
 
 export type Translate = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
@@ -24,7 +24,7 @@ export function translator(locale: Locale): Translate {
   return (key, vars) => format(dictionary[key], vars);
 }
 
-export const isLocale = (value: unknown): value is Locale => value === 'vi' || value === 'en';
+export const isLocale = (value: unknown): value is Locale => LOCALES.some((locale) => locale === value);
 
 /** `?lang=` wins (a shared link), then the saved choice, then Vietnamese. */
 export function initialLocale(search: string, stored: Locale | undefined): Locale {
@@ -35,7 +35,7 @@ export function initialLocale(search: string, stored: Locale | undefined): Local
 
 /** The language picked in any hoandat.com app (cookie `hd_lang`), if any. */
 function storedLocale(): Locale | undefined {
-  return readPreferences({ domain: brand.primaryTenant.domain }).lang;
+  return readPreferences({ domain: brand.primaryTenant.domain, locales: LOCALES }).lang;
 }
 
 interface I18n {

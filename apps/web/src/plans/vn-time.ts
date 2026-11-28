@@ -10,6 +10,9 @@ const MINUTE = 60 * 1000;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
+/** The Intl locale that names weekdays, months and digit groups in each page language. */
+const INTL_LOCALE: Record<Locale, string> = { vi: 'vi-VN', en: 'en-GB', 'zh-CN': 'zh-CN' };
+
 /** A date input's value (yyyy-mm-dd) and a time input's value (hh:mm), in Vietnam time. */
 export interface VnInputs {
   date: string;
@@ -52,10 +55,10 @@ export function comingWeekdayAt(now: Date, weekday: number, time: string): Date 
   return vnDayAt(now, ahead + 7, time);
 }
 
-/** "Thứ Bảy 07/11, 9:00" (vi) or "Sat 7 Nov, 9:00" (en), in Vietnam time. */
+/** "Thứ Bảy 07/11, 9:00" (vi), "Sat 7 Nov, 9:00" (en) or "11月7日 周六 9:00" (zh-CN), in Vietnam time. */
 export function formatVnDateTime(iso: string | Date, locale: Locale): string {
   const at = typeof iso === 'string' ? new Date(iso) : iso;
-  const part = (options: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(locale === 'vi' ? 'vi-VN' : 'en-GB', { timeZone: VN_TIME_ZONE, ...options }).format(at);
+  const part = (options: Intl.DateTimeFormatOptions): string => new Intl.DateTimeFormat(INTL_LOCALE[locale], { timeZone: VN_TIME_ZONE, ...options }).format(at);
   const { date, time } = vnInputs(at);
   const [, month = '', day = ''] = date.split('-');
   const clock = `${Number(time.slice(0, 2))}:${time.slice(3, 5)}`;
@@ -63,6 +66,7 @@ export function formatVnDateTime(iso: string | Date, locale: Locale): string {
     const weekday = part({ weekday: 'long' });
     return `${weekday.charAt(0).toUpperCase()}${weekday.slice(1)} ${day}/${month}, ${clock}`;
   }
+  if (locale === 'zh-CN') return `${Number(month)}月${Number(day)}日 ${part({ weekday: 'short' })} ${clock}`;
   return `${part({ weekday: 'short' })} ${Number(day)} ${part({ month: 'short' })}, ${clock}`;
 }
 
@@ -75,7 +79,7 @@ export function formatLeft(deadline: Date, now: Date, t: Translate): string | nu
   return t('time.days', { n: Math.floor(left / DAY) });
 }
 
-/** Amount of dong as "60.000đ" (vi) or "60,000₫" (en). */
+/** Amount of dong as "60.000đ" (vi) or "60,000₫" (en, zh-CN). */
 export function formatDong(amount: number, locale: Locale): string {
-  return locale === 'vi' ? `${amount.toLocaleString('vi-VN')}đ` : `${amount.toLocaleString('en-US')}₫`;
+  return locale === 'vi' ? `${amount.toLocaleString('vi-VN')}đ` : `${amount.toLocaleString(INTL_LOCALE[locale])}₫`;
 }

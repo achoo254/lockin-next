@@ -108,6 +108,11 @@ describe('signed in through the hoandat.com account', () => {
     expect(authorize.searchParams.get('prompt')).toBe('create');
     expect(authorize.searchParams.get('client_id')).toBe(CLIENT_ID);
     expect(authorize.searchParams.get('ui_locales')).toBe('en');
+    // Simplified Chinese goes through too; a language the shell does not speak falls back to Vietnamese.
+    const uiLocales = async (lang: string): Promise<string | null> =>
+      new URL(location(await fetch(`${server.origin}/auth/login?return=/&lang=${lang}`, { redirect: 'manual' }))).searchParams.get('ui_locales');
+    expect(await uiLocales('zh-CN')).toBe('zh-CN');
+    expect(await uiLocales('fr')).toBe('vi');
     // Any other value is a plain sign-in.
     const other = new URL(location(await fetch(`${server.origin}/auth/login?signup=yes`, { redirect: 'manual' })));
     expect(other.searchParams.get('prompt')).toBeNull();
