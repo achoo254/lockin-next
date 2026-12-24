@@ -40,7 +40,7 @@ Kiểm: `tr '\0' '\n' < /proc/<pid>/environ | grep NODE_OPTIONS`.
 
 ## Biến môi trường
 
-Mẫu: [`.env.example`](../.env.example). Giá trị thật nằm ở thư mục env trên iCloud (`ENV production/lockin-next/`),
+Mẫu: [`.env.example`](../.env.example). Giá trị thật nằm ở thư mục env trên ổ mã hoá (`/Volumes/ENV-PROD/lockin-next/`),
 không bao giờ trong repo. Trên server là `/etc/lockin/production.env` (`root:lockin`, 640).
 
 | Biến | Production |
@@ -52,7 +52,7 @@ không bao giờ trong repo. Trên server là `/etc/lockin/production.env` (`roo
 | `AUTH_ISSUER` | `https://auth.hoandat.com` |
 | `AUTH_CLIENT_ID` | `lockin-web` |
 | `AUTH_CLIENT_SECRET` | secret của client `lockin-web`, cùng giá trị với `LOCKIN_WEB_CLIENT_SECRET` trên IdP (≥ 32 ký tự) |
-| `SHARE_TOKEN_KEY` | khoá AES-256-GCM 32 byte dạng base64, mã hoá link chia sẻ để người tạo xem lại link. Tạo một lần: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`, lưu cùng thư mục env trên iCloud. Đổi khoá thì mọi link đã lưu không xem lại được (người tạo bấm "Đổi link" để có link mới); link cũ vẫn mở được vì máy chủ tìm theo hash |
+| `SHARE_TOKEN_KEY` | khoá AES-256-GCM 32 byte dạng base64, mã hoá link chia sẻ để người tạo xem lại link. Tạo một lần: `node -e "console.log(require('crypto').randomBytes(32).toString('base64'))"`, lưu cùng thư mục env trên ổ mã hoá. Đổi khoá thì mọi link đã lưu không xem lại được (người tạo bấm "Đổi link" để có link mới); link cũ vẫn mở được vì máy chủ tìm theo hash |
 
 Thiếu biến bắt buộc hay sai dạng thì server từ chối khởi động, log nêu tên biến (không bao giờ in giá trị).
 
@@ -74,7 +74,7 @@ Thiếu biến bắt buộc hay sai dạng thì server từ chối khởi độn
 
    Thêm dòng `host lockin lockin 127.0.0.1/32 scram-sha-256` vào `pg_hba.conf` (cạnh các dòng của sản phẩm khác) rồi
    `systemctl reload postgresql`. Không tạo instance Postgres mới.
-5. **Env:** ghi `/etc/lockin/production.env` từ thư mục env trên iCloud qua ssh stdin, không in giá trị ra màn hình.
+5. **Env:** ghi `/etc/lockin/production.env` từ thư mục env trên ổ mã hoá qua ssh stdin, không in giá trị ra màn hình.
 6. **Cài unit và nginx:** `SSH_TARGET=<alias> bash infra/deploy.sh setup`. Chạy lại sau khi sửa unit hay site nginx:
    unit đổi thì service đang chạy được restart ngay.
 7. **Release:** `SSH_TARGET=<alias> bash infra/deploy.sh`.
